@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Event - ConfTracker{% endblock %}
+
+{% block content %}
+<section class="form-container">
+    <div class="card">
+        <h1 style="margin-bottom: 1.5rem;">Add New Conference</h1>
+        <form action="{{ url_for('new_event') }}" method="POST">
+            <div class="form-group">
+                <label for="title">Event Title <span style="color:#ef4444">*</span></label>
+                <input type="text" id="title" name="title" class="form-control" required value="{{ title | default('') }}">
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 1.5rem;">
+                <div style="flex: 1;">
+                    <label for="date">Date <span style="color:#ef4444">*</span></label>
+                    <input type="date" id="date" name="date" class="form-control" required value="{{ date | default('') }}">
+                </div>
+                <div style="flex: 1;">
+                    <label for="location">Location <span style="color:#ef4444">*</span></label>
+                    <input type="text" id="location" name="location" class="form-control" placeholder="City, Country or URL" required value="{{ location | default('') }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="form-control" placeholder="Details about speakers, agenda, your goals...">{{ description | default('') }}</textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Save Event</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
