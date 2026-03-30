@@ -301,3 +301,5 @@ created pull request.
 Now it's your turn to explore! Adapt these workflows to your own projects,
 integrate your favorite tools, and discover how Antigravity can help you build
 better software, faster.
+
+Tip: Check the `.agent/workflows` directory to see the implementation details of the workflows used in this guide.
